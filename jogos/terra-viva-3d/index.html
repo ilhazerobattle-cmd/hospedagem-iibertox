@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>TERRA VIVA 3D — Mundo Aberto</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="statusBox">
+    <div id="playerLine"><span id="playerName">IIBERTOX</span> <span id="playerTitle"></span></div>
+    <div class="bar hp"><div id="hpFill"></div><span id="hpText"></span></div>
+    <div class="bar xp"><div id="xpFill"></div><span id="xpText"></span></div>
+    <div id="miniBars">
+      <div class="mini" title="Fome">🍗<div class="miniTrack"><div id="hungerFill"></div></div></div>
+      <div class="mini" title="Sede">💧<div class="miniTrack"><div id="thirstFill"></div></div></div>
+      <div class="mini" title="Energia">⚡<div class="miniTrack"><div id="energyFill"></div></div></div>
+      <div class="mini" id="tempBox">🌡️<span id="tempText">24°</span></div>
+    </div>
+    <div id="moneyLine">🪙 <span id="moneyText">0</span> · <span id="clockText">08:00</span> <span id="weatherText">☀️</span> · <span id="fpsText"></span></div>
+  </div>
+
+  <div id="topRight">
+    <canvas id="minimap" width="132" height="132"></canvas>
+    <div id="regionText">Vila Aurora</div>
+    <div id="coordsText"></div>
+  </div>
+
+  <div id="objective" class="hidden"></div>
+  <div id="bossBar" class="hidden"><div id="bossName"></div><div class="bar boss"><div id="bossFill"></div></div></div>
+  <div id="interactPrompt" class="hidden"></div>
+  <div id="toasts"></div>
+  <div id="damageVignette"></div>
+
+  <div id="panelButtons">
+    <button data-panel="inventario" title="Inventário (I)">🎒</button>
+    <button data-panel="missoes" title="Missões (M)">📜</button>
+    <button data-panel="habilidades" title="Habilidades (K)">🌟</button>
+    <button data-panel="mapa" title="Mapa (Tab)">🗺️</button>
+    <button data-panel="fabricacao" title="Fabricação (C)">🔨</button>
+    <button data-panel="construir" title="Construir (B)">🏠</button>
+    <button data-panel="personagem" title="Personagem">👤</button>
+    <button data-panel="online" title="Online / Chat">💬</button>
+    <button data-panel="config" title="Configurações">⚙️</button>
+  </div>
+
+  <!-- controles mobile -->
+  <div id="joystick"><div id="joyKnob"></div></div>
+  <div id="touchButtons">
+    <button id="btnAttack" class="big">⚔️</button>
+    <button id="btnHeavy">💥</button>
+    <button id="btnDodge">🌀</button>
+    <button id="btnJump">⬆️</button>
+    <button id="btnInteract" class="big hidden">✋</button>
+    <button id="btnRun">🏃</button>
+    <button id="btnCrouch">🧎</button>
+    <button id="btnSpecial">✨</button>
+  </div>
+  <div id="vehicleHud" class="hidden"></div>
+</div>
+
+<!-- painel genérico -->
+<div id="panel" class="hidden">
+  <div id="panelHead"><span id="panelTitle"></span><button id="panelClose">✕</button></div>
+  <div id="panelBody"></div>
+</div>
+
+<!-- menu inicial / criação de personagem -->
+<div id="menu">
+  <div id="menuCard">
+    <h1>TERRA VIVA <span>3D</span></h1>
+    <p class="subtitle">Mundo aberto brasileiro · explore, cace, construa e suba até o nível 500</p>
+    <div id="versionMark"></div>
+    <label>Nome do personagem
+      <input id="charName" maxlength="16" value="IIBERTOX">
+    </label>
+    <div class="row">
+      <label>Personagem
+        <select id="charGender">
+          <option value="masculino">Homem</option>
+          <option value="feminino">Mulher</option>
+        </select>
+      </label>
+      <label>Cabelo
+        <select id="charHair">
+          <option value="0">Normal</option>
+          <option value="1">Longo</option>
+          <option value="2">Coque</option>
+          <option value="3">Curto</option>
+        </select>
+      </label>
+    </div>
+    <div class="row colors">
+      <label>Pele <input type="color" id="charSkin" value="#c68863"></label>
+      <label>Cabelo <input type="color" id="charHairColor" value="#201510"></label>
+      <label>Camisa <input type="color" id="charShirt" value="#2277dd"></label>
+      <label>Calça <input type="color" id="charPants" value="#2b3440"></label>
+    </div>
+    <label>Qualidade gráfica
+      <select id="qualitySel">
+        <option value="baixa">Baixa (celular fraco)</option>
+        <option value="media" selected>Média</option>
+        <option value="alta">Alta</option>
+        <option value="ultra">Ultra / Realista</option>
+      </select>
+    </label>
+    <button id="btnPlay">▶ JOGAR</button>
+    <button id="btnContinue" class="secondary hidden">Continuar progresso salvo</button>
+    <p class="hint">PC: WASD mover · mouse arrastar câmera · clique atacar · E interagir · Shift correr · Espaço pular<br>
+    Celular: analógico + botões · arraste na tela para girar a câmera</p>
+  </div>
+</div>
+
+<div id="loading" class="hidden"><div>Carregando o mundo…</div></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
