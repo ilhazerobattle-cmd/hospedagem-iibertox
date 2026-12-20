@@ -1,0 +1,60 @@
+{
+ "dono": "IIBERTOX",
+ "jogos": [
+  {
+   "nome": "Terra Viva 3D",
+   "descricao": "Mundo aberto brasileiro hospedado aqui dentro: missões, veículos, lojas, construção e sobrevivência. Aperta e joga direto da hospedagem.",
+   "emoji": "🌎",
+   "cor": "#22c55e",
+   "status": "online",
+   "link": "jogos/terra-viva-3d/",
+   "botao": "▶ JOGAR AQUI"
+  },
+  {
+   "nome": "Ilha 50 Battle Royale",
+   "descricao": "Battle royale hospedado aqui dentro: cai na ilha, pega loot e vence os 49 bots.",
+   "emoji": "🏝️",
+   "cor": "#f97316",
+   "status": "online",
+   "link": "jogos/ilha-50/",
+   "botao": "▶ JOGAR AQUI"
+  },
+  {
+   "botao": "▶ JOGAR",
+   "cor": "#22c55e",
+   "descricao": "Minecraft brasileiro do IIBERTOX. Sobrevivência, One Block, baús, tocha viva e mundo pra explorar no celular e no PC.",
+   "emoji": "⛏️",
+   "link": "https://brasilcraft-servidor.onrender.com",
+   "nome": "Brasilcraft",
+   "status": "online"
+  },
+  {
+   "botao": "▶ JOGAR",
+   "cor": "#8b5cf6",
+   "descricao": "Jogo social 3D: entra, conversa, visita amigos, pets, trajes, auras e minigames.",
+   "emoji": "🌌",
+   "link": "https://universo-chat-yopg.onrender.com",
+   "nome": "Universo Chat 3D",
+   "status": "online"
+  },
+  {
+   "nome": "Terra Brasil 3D",
+   "descricao": "Mundo aberto brasileiro: bairro, NPCs, carros, lojas, missões e polícia. Entra aqui quando a versão nova fechar.",
+   "emoji": "🇧🇷",
+   "cor": "#eab308",
+   "status": "em breve",
+   "link": "",
+   "botao": "EM BREVE"
+  },
+  {
+   "botao": "MANUTENÇÃO",
+   "cor": "#38bdf8",
+   "descricao": "Battle royale com gelo de cobertura, paraquedas e loot. Servidor em manutenção no momento.",
+   "emoji": "🧊",
+   "link": "",
+   "nome": "TOPOX Battle Royale",
+   "status": "manutenção"
+  }
+ ],
+ "marca": "hospedagem-iibertox-v2 jogos-dentro · 20/12"
+}
